@@ -1,0 +1,155 @@
+/* ==========================================================================
+   Maqueta responsive (Actividad 1.1)
+   Sin Flexbox ni CSS Grid: la composición se consigue con float, márgenes,
+   clear y media queries.
+
+   Diseño "mobile first":
+    - Móvil:     hasta 699px         -> una sola columna, Times New Roman
+    - Tablet:    de 700px a 1199px   -> NAV1 + CUERPO, Calibri
+    - Ordenador: a partir de 1200px  -> NAV1 + NAV2 + CUERPO + BANNER, Arial
+   ========================================================================== */
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;  /* El borde y el padding no suman al ancho */
+}
+
+body {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.contenedor {
+    padding: 10px;
+    border: 1px solid #000000;
+}
+
+/* Aspecto común de todas las cajas */
+.caja {
+    display: block;
+    margin-bottom: 20px;
+    border: 1px solid #6c8ebf;
+    background-color: #dae8fc;
+    text-align: center;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+/* El último bloque no deja hueco debajo */
+.footer {
+    margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Móvil (hasta 699px): todas las cajas una debajo de otra
+   El texto se centra en vertical con line-height igual a la altura.
+   -------------------------------------------------------------------------- */
+body {
+    font-family: "Times New Roman", Times, serif;
+}
+
+.cabecera {
+    height: 80px;
+    line-height: 78px;
+}
+
+.menu,
+.nav1,
+.nav2,
+.banner,
+.footer {
+    height: 60px;
+    line-height: 58px;
+}
+
+/* NAV1 y NAV2 van casi pegados en el móvil */
+.nav1 {
+    margin-bottom: 10px;
+}
+
+.cuerpo {
+    height: 120px;
+    line-height: 118px;
+}
+
+/* --------------------------------------------------------------------------
+   Tablet (de 700px a 1199px): NAV1 a la izquierda y CUERPO a la derecha.
+   NAV2 no se muestra y el BANNER pasa a ocupar todo el ancho.
+   -------------------------------------------------------------------------- */
+@media (min-width: 700px) {
+    body {
+        font-family: Calibri, Carlito, "Segoe UI", sans-serif;
+    }
+
+    .nav2 {
+        display: none;
+    }
+
+    .nav1 {
+        float: left;
+        width: 15%;
+        height: 270px;
+        line-height: 268px;
+        margin-bottom: 20px;
+    }
+
+    .cuerpo {
+        float: right;
+        width: 82%;
+        height: 270px;
+        line-height: 268px;
+    }
+
+    /* clear: el banner baja por debajo de las dos columnas flotantes */
+    .banner {
+        clear: both;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Ordenador (a partir de 1200px): NAV1 a la izquierda y, a su derecha,
+   NAV2 arriba y debajo CUERPO y BANNER uno al lado del otro.
+   -------------------------------------------------------------------------- */
+@media (min-width: 1200px) {
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* NAV1 ocupa la altura de NAV2 + hueco + CUERPO (60 + 20 + 260) */
+    .nav1 {
+        float: left;
+        width: 18%;
+        height: 340px;
+        line-height: 338px;
+    }
+
+    /* NAV2 no flota: el margen izquierdo deja sitio a NAV1 */
+    .nav2 {
+        display: block;
+        margin-left: 22.5%;
+    }
+
+    /* CUERPO flota a la izquierda y se coloca justo a la derecha de NAV1 */
+    .cuerpo {
+        float: left;
+        width: 53%;
+        height: 260px;
+        line-height: 258px;
+        margin-left: 4.5%;
+    }
+
+    .banner {
+        clear: none;
+        float: right;
+        width: 21.5%;
+        height: 260px;
+        line-height: 258px;
+    }
+
+    /* El footer baja por debajo de todas las cajas flotantes */
+    .footer {
+        clear: both;
+    }
+}
