@@ -1,0 +1,69 @@
+/* ==========================================================================
+   Stoke - Tienda de vapers
+   Hoja de estilos para impresión (Actividad 4.2.1)
+
+   Se enlaza con <link rel="stylesheet" href="assets/css/print.css" media="print">,
+   así que solo se aplica al imprimir la página.
+   Al imprimir interesa el contenido, no los elementos de la interfaz ni
+   la decoración: se ocultan la cabecera, el pie, el menú y la barra lateral.
+   ========================================================================== */
+
+header,
+footer,
+nav,
+aside,
+.whatsapp-fijo {
+    display: none;
+}
+
+/* Texto negro sobre fondo blanco: se lee mejor y ahorra tinta */
+body,
+main,
+section,
+article {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+h1,
+h2,
+h3,
+p,
+li,
+td,
+th,
+caption,
+legend,
+label,
+address,
+strong,
+em {
+    color: #000000;
+}
+
+/* El contenido ocupa todo el ancho de la hoja (sin la columna del aside) */
+main {
+    display: block;
+    max-width: none;
+    padding: 0;
+}
+
+article {
+    border-left: none;
+    padding: 0;
+}
+
+/* Las tablas se imprimen enteras y con bordes negros */
+table,
+th,
+td {
+    border-color: #000000;
+}
+
+table tr,
+table tr:first-child,
+table tbody tr:nth-child(odd),
+table tbody tr:nth-child(even),
+thead {
+    background-color: #ffffff;
+}
