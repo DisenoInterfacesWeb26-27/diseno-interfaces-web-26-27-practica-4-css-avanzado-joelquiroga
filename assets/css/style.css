@@ -17,7 +17,8 @@
    12. Formulario de contacto
    13. Maquetación general
    14. Sombra del menú (P4 - 4.6.1)
-   15. Diseño responsive: ordenador, tablet y móvil (P4 - 1.2)
+   15. Selectores de atributos (P4 - 4.7.1)
+   16. Diseño responsive: ordenador, tablet y móvil (P4 - 1.2)
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -928,6 +929,23 @@ footer iframe {
    -------------------------------------------------------------------------- */
 nav {
     box-shadow: 0 0.5em 1em -0.2em rgba(57, 231, 95, 0.7);
+}
+
+/* --------------------------------------------------------------------------
+   Selectores de atributos (Actividad 4.7.1)
+   -------------------------------------------------------------------------- */
+/* [alt] selecciona las imágenes que tienen el atributo alt y :not() lo
+   niega: así se marcan en rojo las que no lo tienen y no se olvida ponerlo */
+img:not([alt]) {
+    border: 3px solid red;
+}
+
+/* [href$=".pdf"] selecciona los enlaces cuyo href termina en ".pdf".
+   El pseudo-elemento ::after añade el icono justo detrás del texto */
+a[href$=".pdf"]::after {
+    content: url("../images/icono-pdf.png");
+    margin-left: 0.4em;
+    vertical-align: middle;
 }
 
 /* --------------------------------------------------------------------------
