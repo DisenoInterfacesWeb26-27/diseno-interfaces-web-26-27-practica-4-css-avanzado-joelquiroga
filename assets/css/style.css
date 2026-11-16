@@ -19,7 +19,8 @@
    14. Sombra del menú (P4 - 4.6.1)
    15. Selectores de atributos (P4 - 4.7.1)
    16. Transiciones (P4 - 5.3.1)
-   17. Diseño responsive: ordenador, tablet y móvil (P4 - 1.2)
+   17. Transformaciones (P4 - 5.4.1)
+   18. Diseño responsive: ordenador, tablet y móvil (P4 - 1.2)
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -976,6 +977,30 @@ footer a {
 input,
 textarea {
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   Transformaciones (Actividad 5.4.1)
+   transform modifica cómo se ve un elemento (escalar, rotar, desplazar...)
+   sin mover el resto de elementos de la página.
+   Se acompaña de una transición para que el cambio no sea brusco.
+   -------------------------------------------------------------------------- */
+/* Botón fijo de WhatsApp: se agranda y gira un poco al pasar el ratón */
+.whatsapp-fijo {
+    transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.whatsapp-fijo:hover {
+    transform: scale(1.15) rotate(-10deg);
+}
+
+/* Logotipo de la cabecera: crece ligeramente al pasar el ratón */
+header img {
+    transition: transform 0.3s ease;
+}
+
+header a:hover img {
+    transform: scale(1.1);
 }
 
 /* --------------------------------------------------------------------------
