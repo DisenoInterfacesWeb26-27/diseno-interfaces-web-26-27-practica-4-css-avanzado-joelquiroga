@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Código sin minificar a propósito para que sea legible y fácil de corregir (SEO, punto 5) -->
+    <title>Contacto | Stoke, tienda de vapeo en Gran Vía, Madrid</title>
+    <meta name="description" content="Contacta con Stoke, tu tienda de vapeo en Madrid. Escríbenos tu consulta, llámanos al 912 345 678 o visítanos en Calle Gran Vía, 28.">
+    <!-- Metainformación del documento -->
+    <meta name="keywords" content="contacto, tienda de vapeo, Gran Vía, Madrid, teléfono, Stoke">
+    <meta name="author" content="Joel Quiroga Miranda">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#000000">
+    <!-- Open Graph: cómo se muestra la página al compartirla en redes sociales -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Stoke - Tienda de vapers">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Contacto | Stoke, tienda de vapeo en Gran Vía, Madrid">
+    <meta property="og:description" content="Contacta con Stoke, tu tienda de vapeo en Madrid. Escríbenos tu consulta, llámanos al 912 345 678 o visítanos en Calle Gran Vía, 28.">
+    <meta property="og:image" content="assets/images/logo.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <!-- Font Awesome en local: iconos de redes sociales -->
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+    <link rel="stylesheet" href="assets/css/brands.min.css">
+    <!-- Hoja de estilos propia (después de Font Awesome para poder sobrescribirla) -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Cabecera de la web -->
+    <header>
+        <!-- Logotipo con enlace a la página de inicio -->
+        <a href="index.html">
+            <img src="assets/images/logo.png" alt="Logotipo de Stoke, tienda de vapeo" width="100" height="100">
+        </a>
+        <p>Stoke - Tienda de vapers</p>
+    </header>
+
+    <!-- Menú de navegación principal -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main>
+        <section>
+            <h1>Contacta con Stoke, tu tienda de vapeo en Madrid</h1>
+
+            <!-- Formulario de contacto: todos los campos son obligatorios -->
+            <article>
+                <h2>Formulario de contacto</h2>
+                <form action="#" method="post">
+                    <fieldset>
+                        <legend>Tus datos</legend>
+
+                        <!-- Máximo 40 caracteres, solo letras y números (se permiten espacios para nombre y apellidos) -->
+                        <p>
+                            <label for="nombre">Nombre:</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" maxlength="40" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9 ]{1,40}" title="Solo letras y números, máximo 40 caracteres" required autofocus>
+                        </p>
+
+                        <p>
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required>
+                        </p>
+
+                        <p>
+                            <label for="edad">Edad:</label>
+                            <input type="number" id="edad" name="edad" placeholder="Entre 18 y 99" min="18" max="99" required>
+                        </p>
+
+                        <p>
+                            <label for="telefono">Teléfono:</label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="600123456" pattern="[0-9]{9}" title="9 dígitos sin espacios" required>
+                        </p>
+
+                        <p>
+                            <label for="consulta">Consulta:</label>
+                            <textarea id="consulta" name="consulta" rows="6" cols="40" placeholder="Escribe aquí tu consulta" required></textarea>
+                        </p>
+
+                        <!-- El checkbox no admite placeholder según el estándar HTML -->
+                        <p>
+                            <input type="checkbox" id="privacidad" name="privacidad" required>
+                            <label for="privacidad">He leído y acepto la <a href="politica-privacidad.html">política de privacidad y cookies</a></label>
+                        </p>
+
+                        <p>
+                            <button type="submit">Enviar consulta</button>
+                        </p>
+                    </fieldset>
+                </form>
+            </article>
+
+            <!-- Datos de contacto de la tienda -->
+            <article>
+                <h2>Datos de contacto</h2>
+                <address>
+                    <p>Stoke - Tienda de vapers</p>
+                    <p>Calle Gran Vía, 28, 28013 Madrid</p>
+                    <p>Teléfono: <a href="tel:+34912345678">912 345 678</a></p>
+                    <p>Email: <a href="mailto:info@stoketienda.es">info@stoketienda.es</a></p>
+                </address>
+                <p>Horario: de lunes a sábado, de 10:00 a 21:00.</p>
+            </article>
+        </section>
+
+        <aside>
+            <h2>Historial</h2>
+            <ul>
+                <li><a href="index.html#novedades-octubre">Novedades de octubre: nuevos pods recargables</a></li>
+                <li><a href="index.html#novedades-septiembre">Novedades de septiembre: líquidos de sabores</a></li>
+            </ul>
+
+            <h2>Enlaces interesantes</h2>
+            <ul>
+                <li><a href="https://www.sanidad.gob.es/">Ministerio de Sanidad</a></li>
+                <li><a href="https://www.ocu.org/">Organización de Consumidores y Usuarios</a></li>
+            </ul>
+        </aside>
+    </main>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>&copy; 2026 Stoke - Tienda de vapers</p>
+        <!-- Redes sociales -->
+        <ul>
+            <li><a href="https://wa.me/34612345678" aria-label="Escríbenos por WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.instagram.com/stoketienda" aria-label="Síguenos en Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+            <li><a href="https://x.com/stoketienda" aria-label="Síguenos en X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.facebook.com/stoketienda" aria-label="Síguenos en Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a></li>
+        </ul>
+        <!-- Mapa con la ubicación de la tienda -->
+        <p>Visítanos en Calle Gran Vía, 28, 28013 Madrid</p>
+        <iframe src="https://www.google.com/maps?q=Calle+Gran+V%C3%ADa+28,+28013+Madrid&amp;output=embed" width="400" height="300" title="Mapa con la ubicación de la tienda Stoke en Gran Vía, Madrid" loading="lazy"></iframe>
+        <p><a href="politica-privacidad.html">Política de privacidad y cookies</a></p>
+    </footer>
+
+    <!-- Botón de WhatsApp fijo en la esquina inferior derecha -->
+    <a class="whatsapp-fijo" href="https://wa.me/34612345678" aria-label="Escríbenos por WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+</body>
+</html>

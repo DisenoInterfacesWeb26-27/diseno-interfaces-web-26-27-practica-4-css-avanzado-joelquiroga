@@ -1,0 +1,947 @@
+/* ==========================================================================
+   Stoke - Tienda de vapers
+   Hoja de estilos principal
+
+   Índice:
+    1. Fuentes propias (@font-face)
+    2. Paleta de colores (variables)
+    3. Reset con el selector universal
+    4. Tamaños de texto en em
+    5. Colores y fondos
+    6. Propiedades de texto
+    7. Propiedades de fuente
+    8. Botonera del nav y listas del aside
+    9. Tabla de servicios
+   10. Menú fijo e icono de WhatsApp
+   11. Pseudoclases: filas de tablas y estados de enlaces
+   12. Formulario de contacto
+   13. Maquetación general y adaptación a móvil
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Fuentes propias (en local, carpeta webfonts)
+   Orbitron para los títulos, parecida a la letra del logotipo.
+   Montserrat para el texto, muy legible en pantalla.
+   -------------------------------------------------------------------------- */
+@font-face {
+    font-family: "Orbitron";
+    src: url("../webfonts/orbitron-latin-700-normal.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Montserrat";
+    src: url("../webfonts/montserrat-latin-400-normal.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Montserrat";
+    src: url("../webfonts/montserrat-latin-400-italic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Montserrat";
+    src: url("../webfonts/montserrat-latin-700-normal.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* --------------------------------------------------------------------------
+   Paleta de colores (sacada del logotipo)
+   -------------------------------------------------------------------------- */
+:root {
+    --negro: #000000;
+    --gris-muy-oscuro: #111111;
+    --gris-oscuro: #1c1c1c;
+    --gris-medio: #2a2a2a;
+    --verde: #39e75f;
+    --verde-oscuro: #1fa83f;
+    --blanco: #ffffff;
+    --texto: #e6e6e6;
+    --texto-suave: #b3b3b3;
+    --whatsapp: #25d366;
+}
+
+/* --------------------------------------------------------------------------
+   Reset: todos los elementos sin margen interno ni externo
+   -------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Tamaños de texto en em
+   1em = tamaño de letra del elemento padre (16px por defecto en el body).
+   Ojo: el em se acumula, un elemento a 0.9em dentro de otro a 0.9em
+   queda a 0.81em del body.
+   -------------------------------------------------------------------------- */
+body {
+    font-size: 1em;
+}
+
+h1 {
+    font-size: 2.2em;
+}
+
+h2 {
+    font-size: 1.6em;
+}
+
+h3 {
+    font-size: 1.3em;
+}
+
+p,
+li,
+address {
+    font-size: 1em;
+}
+
+/* Nombre de la tienda en la cabecera */
+header p {
+    font-size: 1.8em;
+}
+
+nav a {
+    font-size: 1.1em;
+}
+
+aside {
+    font-size: 0.95em;
+}
+
+/* Títulos del aside más pequeños que los del contenido */
+aside h2 {
+    font-size: 1.2em;
+}
+
+footer {
+    font-size: 0.9em;
+}
+
+/* Iconos de redes sociales del footer */
+footer i {
+    font-size: 1.8em;
+}
+
+/* Tablas */
+caption {
+    font-size: 1.1em;
+}
+
+th,
+td {
+    font-size: 0.95em;
+}
+
+/* Formularios: los controles no heredan el tamaño de letra por defecto */
+legend {
+    font-size: 1.2em;
+}
+
+label,
+input,
+textarea,
+button {
+    font-size: 1em;
+}
+
+/* --------------------------------------------------------------------------
+   Colores y fondos: etiquetas de sección
+   -------------------------------------------------------------------------- */
+body {
+    background-color: var(--negro);
+    color: var(--texto);
+}
+
+header {
+    background-color: var(--negro);
+    color: var(--blanco);
+}
+
+nav {
+    background-color: var(--gris-oscuro);
+}
+
+main {
+    background-color: var(--negro);
+}
+
+section {
+    background-color: var(--negro);
+}
+
+article {
+    background-color: var(--gris-muy-oscuro);
+}
+
+aside {
+    background-color: var(--gris-oscuro);
+    color: var(--texto);
+}
+
+footer {
+    background-color: var(--gris-muy-oscuro);
+    color: var(--texto-suave);
+}
+
+address {
+    color: var(--texto);
+}
+
+h1,
+h2 {
+    color: var(--verde);
+}
+
+h3,
+h4,
+h5,
+h6 {
+    color: var(--blanco);
+}
+
+a {
+    color: var(--verde);
+}
+
+/* --------------------------------------------------------------------------
+   Colores y fondos: etiquetas de contenido y texto
+   -------------------------------------------------------------------------- */
+p,
+li {
+    color: var(--texto);
+}
+
+/* El nombre de la tienda en blanco, como en el logotipo */
+header p {
+    color: var(--blanco);
+}
+
+strong {
+    color: var(--blanco);
+}
+
+em {
+    color: var(--verde);
+}
+
+/* --------------------------------------------------------------------------
+   Colores y fondos: etiquetas de formularios
+   -------------------------------------------------------------------------- */
+form {
+    background-color: var(--gris-muy-oscuro);
+}
+
+fieldset {
+    background-color: var(--gris-oscuro);
+    color: var(--texto);
+}
+
+legend {
+    color: var(--verde);
+}
+
+label {
+    color: var(--texto);
+}
+
+input,
+textarea {
+    background-color: var(--gris-medio);
+    color: var(--blanco);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--texto-suave);
+}
+
+input[type="checkbox"] {
+    accent-color: var(--verde);
+}
+
+button {
+    background-color: var(--verde);
+    color: var(--negro);
+}
+
+/* --------------------------------------------------------------------------
+   Colores y fondos: etiquetas de tablas
+   -------------------------------------------------------------------------- */
+table {
+    background-color: var(--gris-oscuro);
+    color: var(--texto);
+}
+
+caption {
+    color: var(--texto-suave);
+}
+
+thead {
+    background-color: var(--verde);
+}
+
+th {
+    color: var(--negro);
+}
+
+td {
+    color: var(--texto);
+}
+
+/* --------------------------------------------------------------------------
+   Propiedades de texto: etiquetas de sección
+   -------------------------------------------------------------------------- */
+body {
+    line-height: 1.6;
+}
+
+header {
+    text-align: center;
+}
+
+/* Nombre de la tienda en mayúsculas y espaciado, como en el logotipo */
+header p {
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    text-shadow: 0 0 0.5em var(--verde);
+}
+
+nav {
+    text-align: center;
+}
+
+nav a {
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 0.1em;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    line-height: 1.3;
+    letter-spacing: 0.03em;
+}
+
+h1 {
+    text-align: center;
+    text-transform: uppercase;
+}
+
+aside h2 {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+aside a {
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+}
+
+footer a {
+    text-decoration: none;
+}
+
+address {
+    line-height: 1.8;
+}
+
+/* --------------------------------------------------------------------------
+   Propiedades de texto: etiquetas de contenido y texto
+   -------------------------------------------------------------------------- */
+p {
+    text-align: justify;
+}
+
+/* Los párrafos de cabecera y pie no se justifican, van centrados */
+header p,
+footer p {
+    text-align: center;
+}
+
+li {
+    line-height: 1.8;
+}
+
+a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+/* --------------------------------------------------------------------------
+   Propiedades de texto: etiquetas de formularios
+   -------------------------------------------------------------------------- */
+legend {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+label {
+    line-height: 2;
+}
+
+textarea {
+    line-height: 1.5;
+}
+
+button {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Propiedades de texto: etiquetas de tablas
+   -------------------------------------------------------------------------- */
+caption {
+    letter-spacing: 0.05em;
+}
+
+th {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+td {
+    line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Propiedades de fuente: etiquetas de sección
+   -------------------------------------------------------------------------- */
+body {
+    font-family: "Montserrat", Arial, Helvetica, sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Orbitron", "Arial Black", sans-serif;
+    font-weight: 700;
+}
+
+header p {
+    font-family: "Orbitron", "Arial Black", sans-serif;
+    font-weight: 700;
+}
+
+nav a {
+    font-weight: 700;
+}
+
+address {
+    font-style: normal;
+}
+
+footer {
+    font-weight: 400;
+}
+
+/* --------------------------------------------------------------------------
+   Propiedades de fuente: etiquetas de contenido y texto
+   -------------------------------------------------------------------------- */
+strong {
+    font-weight: 700;
+}
+
+em {
+    font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   Propiedades de fuente: etiquetas de formularios
+   Los controles no heredan la fuente por defecto, se la indicamos
+   -------------------------------------------------------------------------- */
+input,
+textarea,
+button {
+    font-family: inherit;
+}
+
+legend {
+    font-family: "Orbitron", "Arial Black", sans-serif;
+    font-weight: 700;
+}
+
+label {
+    font-weight: 700;
+}
+
+button {
+    font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Propiedades de fuente: etiquetas de tablas
+   -------------------------------------------------------------------------- */
+caption {
+    font-style: italic;
+}
+
+th {
+    font-family: "Orbitron", "Arial Black", sans-serif;
+    font-weight: 700;
+}
+
+td {
+    font-weight: 400;
+}
+
+/* El nombre del servicio (primera columna) en negrita */
+td:first-child {
+    font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Menú de navegación como botonera
+   -------------------------------------------------------------------------- */
+nav {
+    padding: 0.8em 1em;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1em;
+}
+
+nav a {
+    display: block;
+    padding: 0.6em 1.6em;
+    background-color: var(--negro);
+    border: 2px solid var(--verde);
+    border-radius: 0.4em;
+}
+
+/* --------------------------------------------------------------------------
+   Listas del aside
+   -------------------------------------------------------------------------- */
+aside {
+    padding: 1.5em;
+}
+
+aside h2 {
+    margin-bottom: 0.5em;
+    padding-bottom: 0.3em;
+    border-bottom: 2px solid var(--verde);
+}
+
+aside ul {
+    list-style-type: square;
+    list-style-position: inside;
+    margin-bottom: 1.5em;
+}
+
+aside li {
+    padding: 0.4em 0.5em;
+    border-bottom: 1px solid var(--gris-medio);
+}
+
+aside li:last-child {
+    border-bottom: none;
+}
+
+/* Viñeta cuadrada en el verde del logotipo */
+aside li::marker {
+    color: var(--verde);
+}
+
+/* --------------------------------------------------------------------------
+   Tabla de servicios
+   -------------------------------------------------------------------------- */
+table {
+    width: 100%;                /* Ocupa todo el ancho de su contenedor padre */
+    table-layout: auto;         /* Las celdas se ajustan al texto que contienen */
+    border-collapse: collapse;  /* Un único borde entre celdas */
+    margin: 1.5em 0;
+    border: 2px solid var(--verde);
+}
+
+caption {
+    caption-side: bottom;       /* Título en la parte de abajo */
+    padding-top: 0.8em;
+}
+
+th,
+td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 0.8em 1em;
+    border: 1px solid var(--gris-medio);
+}
+
+th {
+    border-color: var(--verde-oscuro);
+}
+
+/* --------------------------------------------------------------------------
+   Menú fijo en la parte de arriba
+   Con sticky el menú se queda pegado arriba al hacer scroll sin tapar
+   la cabecera al cargar la página (con fixed habría que dejar hueco al body)
+   -------------------------------------------------------------------------- */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* --------------------------------------------------------------------------
+   Icono de WhatsApp fijo abajo a la derecha
+   -------------------------------------------------------------------------- */
+.whatsapp-fijo {
+    position: fixed;
+    right: 1.5em;
+    bottom: 1.5em;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 3.5em;
+    height: 3.5em;
+    border-radius: 50%;
+    background-color: var(--whatsapp);
+    color: var(--blanco);
+    font-size: 1em;
+    text-decoration: none;
+    box-shadow: 0 0.2em 0.6em rgba(0, 0, 0, 0.5);
+}
+
+.whatsapp-fijo i {
+    font-size: 2em;
+}
+
+/* --------------------------------------------------------------------------
+   Filas de las tablas
+   -------------------------------------------------------------------------- */
+/* Primera fila de cada tabla (la de los encabezados) */
+table tr:first-child {
+    background-color: var(--verde);
+}
+
+/* Filas del cuerpo: impares y pares de distinto color.
+   Va después para que la primera fila del tbody use el color de impar */
+table tbody tr:nth-child(odd) {
+    background-color: var(--gris-oscuro);
+}
+
+table tbody tr:nth-child(even) {
+    background-color: var(--gris-medio);
+}
+
+/* --------------------------------------------------------------------------
+   Estados de los enlaces (orden LVHA: link, visited, hover, active)
+   -------------------------------------------------------------------------- */
+
+/* Enlaces del contenido (artículos, formulario y datos de contacto) */
+main section a:link {
+    color: var(--verde);
+}
+
+main section a:visited {
+    color: var(--verde-oscuro);
+}
+
+main section a:hover {
+    color: var(--blanco);
+    text-decoration-color: var(--verde);
+}
+
+main section a:active {
+    color: var(--negro);
+    background-color: var(--verde);
+}
+
+/* Botonera del menú */
+nav a:link,
+nav a:visited {
+    color: var(--verde);
+    background-color: var(--negro);
+}
+
+nav a:hover {
+    color: var(--negro);
+    background-color: var(--verde);
+}
+
+nav a:active {
+    color: var(--negro);
+    background-color: var(--verde-oscuro);
+    border-color: var(--verde-oscuro);
+}
+
+/* Enlaces del aside */
+aside a:link {
+    color: var(--texto);
+}
+
+aside a:visited {
+    color: var(--texto-suave);
+}
+
+aside a:hover {
+    color: var(--verde);
+    text-decoration: underline;
+}
+
+aside a:active {
+    color: var(--verde-oscuro);
+}
+
+/* Enlaces del footer (política de privacidad e iconos de redes) */
+footer a:link {
+    color: var(--texto-suave);
+}
+
+footer a:visited {
+    color: var(--texto-suave);
+}
+
+footer a:hover {
+    color: var(--verde);
+}
+
+footer a:active {
+    color: var(--verde-oscuro);
+}
+
+/* Botón fijo de WhatsApp */
+.whatsapp-fijo:link,
+.whatsapp-fijo:visited {
+    color: var(--blanco);
+}
+
+.whatsapp-fijo:hover {
+    background-color: var(--verde);
+    color: var(--negro);
+}
+
+.whatsapp-fijo:active {
+    background-color: var(--verde-oscuro);
+}
+
+/* --------------------------------------------------------------------------
+   Maquetación del formulario de contacto
+   -------------------------------------------------------------------------- */
+form {
+    max-width: 40em;
+    margin: 1.5em auto;
+    border-radius: 0.6em;
+}
+
+fieldset {
+    padding: 1.5em 2em;
+    border: 2px solid var(--verde);
+    border-radius: 0.6em;
+}
+
+legend {
+    padding: 0 0.6em;
+}
+
+/* Cada campo va en su propio párrafo, separado del siguiente */
+fieldset p {
+    margin-bottom: 1.2em;
+}
+
+/* Etiqueta encima de su campo */
+label {
+    display: block;
+    margin-bottom: 0.3em;
+}
+
+/* Campos de texto a todo el ancho del formulario */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="tel"],
+textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;  /* El padding y el borde no suman al ancho */
+    padding: 0.7em 0.9em;
+    border: 1px solid var(--gris-medio);
+    border-radius: 0.4em;
+}
+
+textarea {
+    min-height: 8em;
+    resize: vertical;
+}
+
+/* Campo activo resaltado en verde */
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(57, 231, 95, 0.35);
+}
+
+/* Checkbox de privacidad: casilla y texto en la misma línea */
+input[type="checkbox"] {
+    width: 1.2em;
+    height: 1.2em;
+    margin-right: 0.5em;
+    vertical-align: middle;
+}
+
+input[type="checkbox"] + label {
+    display: inline;
+    font-weight: 400;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 0.9em;
+    border: none;
+    border-radius: 0.4em;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--blanco);
+}
+
+button:active {
+    background-color: var(--verde-oscuro);
+}
+
+/* Bloque de datos de contacto */
+address {
+    margin: 1em 0;
+    padding: 1em 1.5em;
+    border-left: 4px solid var(--verde);
+    background-color: var(--gris-oscuro);
+}
+
+/* --------------------------------------------------------------------------
+   Maquetación general de la página
+   -------------------------------------------------------------------------- */
+/* Cabecera: logotipo y nombre de la tienda en la misma línea */
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5em;
+    padding: 1em;
+}
+
+header img {
+    display: block;
+}
+
+/* Contenido en dos columnas: sección principal y barra lateral */
+main {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 2em;
+    max-width: 75em;
+    margin: 0 auto;
+    padding: 2em 1.5em;
+}
+
+aside {
+    align-self: start;
+    border-radius: 0.6em;
+}
+
+h1 {
+    margin-bottom: 1em;
+}
+
+article {
+    margin-bottom: 2em;
+    padding: 1.5em 2em;
+    border-radius: 0.6em;
+    border-left: 4px solid var(--verde);
+}
+
+article h2 {
+    margin-bottom: 0.6em;
+}
+
+article p {
+    margin-bottom: 0.8em;
+}
+
+/* Pie de página */
+footer {
+    padding: 2em 1.5em 5em;  /* Hueco abajo para que el botón de WhatsApp no tape el texto */
+    border-top: 2px solid var(--verde);
+}
+
+footer p {
+    margin: 0.6em 0;
+}
+
+/* Iconos de redes sociales en fila */
+footer ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 1.5em;
+    margin: 1em 0;
+}
+
+/* Mapa adaptable al ancho disponible */
+footer iframe {
+    display: block;
+    width: 100%;
+    max-width: 40em;
+    margin: 1em auto;
+    border: 2px solid var(--verde);
+    border-radius: 0.6em;
+}
+
+/* --------------------------------------------------------------------------
+   Pantallas pequeñas (móvil): una sola columna
+   -------------------------------------------------------------------------- */
+@media (max-width: 48em) {
+    header {
+        flex-direction: column;
+        gap: 0.5em;
+    }
+
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    article {
+        padding: 1.2em;
+    }
+
+    fieldset {
+        padding: 1em;
+    }
+
+    /* La tabla se desplaza en horizontal si no cabe */
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
