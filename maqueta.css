@@ -1,15 +1,4 @@
-/* ==========================================================================
-   Maqueta responsive (Actividad 1.1)
-   Sin Flexbox ni CSS Grid: la composición se consigue con float, márgenes,
-   clear y media queries.
 
-   Diseño "mobile first":
-    - Móvil:     hasta 699px         -> una sola columna, Times New Roman
-    - Tablet:    de 700px a 1199px   -> NAV1 + CUERPO, Calibri
-    - Ordenador: a partir de 1200px  -> NAV1 + NAV2 + CUERPO + BANNER, Arial
-   ========================================================================== */
-
-/* Reset */
 * {
     margin: 0;
     padding: 0;

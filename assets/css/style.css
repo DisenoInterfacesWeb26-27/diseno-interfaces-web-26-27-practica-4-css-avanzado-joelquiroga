@@ -15,7 +15,9 @@
    10. Menú fijo e icono de WhatsApp
    11. Pseudoclases: filas de tablas y estados de enlaces
    12. Formulario de contacto
-   13. Maquetación general y adaptación a móvil
+   13. Maquetación general
+   14. Sombra del menú (P4 - 4.6.1)
+   15. Diseño responsive: ordenador, tablet y móvil (P4 - 1.2)
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -916,6 +918,16 @@ footer iframe {
     margin: 1em auto;
     border: 2px solid var(--verde);
     border-radius: 0.6em;
+}
+
+/* --------------------------------------------------------------------------
+   Sombra inferior del menú (Actividad 4.6.1)
+   box-shadow: desplazamiento-x desplazamiento-y desenfoque extensión color
+   Sin desplazamiento horizontal y con desplazamiento vertical positivo
+   la sombra solo asoma por debajo del menú.
+   -------------------------------------------------------------------------- */
+nav {
+    box-shadow: 0 0.5em 1em -0.2em rgba(57, 231, 95, 0.7);
 }
 
 /* --------------------------------------------------------------------------
