@@ -18,7 +18,8 @@
    13. Maquetación general
    14. Sombra del menú (P4 - 4.6.1)
    15. Selectores de atributos (P4 - 4.7.1)
-   16. Diseño responsive: ordenador, tablet y móvil (P4 - 1.2)
+   16. Transiciones (P4 - 5.3.1)
+   17. Diseño responsive: ordenador, tablet y móvil (P4 - 1.2)
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -946,6 +947,35 @@ a[href$=".pdf"]::after {
     content: url("../images/icono-pdf.png");
     margin-left: 0.4em;
     vertical-align: middle;
+}
+
+/* --------------------------------------------------------------------------
+   Transiciones (Actividad 5.3.1)
+   transition: propiedad duración función-de-tiempo
+   El cambio de estilo al pasar el ratón (:hover) se hace poco a poco
+   en lugar de golpe.
+   -------------------------------------------------------------------------- */
+/* Botones del menú: el fondo se rellena de verde suavemente */
+nav a {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Botón de enviar del formulario */
+button {
+    transition: background-color 0.3s ease;
+}
+
+/* Enlaces de la barra lateral y del pie */
+aside a,
+footer a {
+    transition: color 0.3s ease;
+}
+
+/* Campos del formulario: el borde y el brillo verde aparecen poco a poco
+   al hacer clic en ellos (:focus) */
+input,
+textarea {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 /* --------------------------------------------------------------------------
