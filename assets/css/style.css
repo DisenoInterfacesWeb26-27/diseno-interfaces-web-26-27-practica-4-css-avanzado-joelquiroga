@@ -919,20 +919,99 @@ footer iframe {
 }
 
 /* --------------------------------------------------------------------------
-   Pantallas pequeñas (móvil): una sola columna
+   Diseño responsive (Actividad 1.2)
+   Puntos de ruptura iguales que en la maqueta:
+    - Ordenador: a partir de 1200px -> estilos generales de arriba
+                 (contenido y aside en dos columnas 3fr / 1fr)
+    - Tablet:    de 700px a 1199px  -> columnas 2fr / 1fr, menos espacios
+    - Móvil:     hasta 699px        -> una sola columna, menú de dos en dos
    -------------------------------------------------------------------------- */
-@media (max-width: 48em) {
+
+/* Tablet */
+@media (min-width: 700px) and (max-width: 1199px) {
+    header p {
+        font-size: 1.5em;
+    }
+
+    nav ul {
+        gap: 0.8em;
+    }
+
+    nav a {
+        padding: 0.5em 1.2em;
+    }
+
+    /* El aside se estrecha pero sigue al lado del contenido */
+    main {
+        grid-template-columns: 2fr 1fr;
+        gap: 1.5em;
+        padding: 1.5em 1em;
+    }
+
+    article {
+        padding: 1.2em 1.5em;
+    }
+}
+
+/* Móvil */
+@media (max-width: 699px) {
+    /* Logotipo encima del nombre de la tienda */
     header {
         flex-direction: column;
         gap: 0.5em;
     }
 
+    header img {
+        width: 70px;
+        height: 70px;
+    }
+
+    header p {
+        font-size: 1.1em;
+        letter-spacing: 0.1em;
+    }
+
+    h1 {
+        font-size: 1.5em;
+    }
+
+    h2 {
+        font-size: 1.25em;
+    }
+
+    /* Botones del menú de dos en dos para que el menú fijo no ocupe
+       media pantalla */
+    nav {
+        padding: 0.5em;
+    }
+
+    nav ul {
+        gap: 0.4em;
+    }
+
+    nav li {
+        flex: 1 1 40%;
+    }
+
+    nav a {
+        padding: 0.5em;
+        font-size: 0.9em;
+    }
+
+    /* Una sola columna: el aside pasa debajo del contenido */
     main {
         grid-template-columns: 1fr;
+        gap: 1.5em;
+        padding: 1em 0.8em;
     }
 
     article {
-        padding: 1.2em;
+        padding: 1em 1.2em;
+    }
+
+    /* Texto alineado a la izquierda: justificado deja huecos en pantallas estrechas */
+    p {
+        text-align: left;
     }
 
     fieldset {
@@ -943,5 +1022,10 @@ footer iframe {
     table {
         display: block;
         overflow-x: auto;
+    }
+
+    th,
+    td {
+        padding: 0.6em;
     }
 }
